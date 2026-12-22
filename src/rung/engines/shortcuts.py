@@ -94,7 +94,10 @@ RULES: tuple[Rule, ...] = (
     Rule("unsafe", "opts out of Rust's safety checks", _r(r"\bunsafe\s*\{"), RUST),
     # Excluding code from coverage.
     _comment(
-        "no-cover", "excludes code from coverage", r"pragma:\s*no\s*cover|\b(?:istanbul|c8|v8)\s+ignore\b", PY + TS
+        "no-cover",
+        "excludes code from coverage",
+        r"pragma:\s*no\s*(?:cover|branch)|\b(?:istanbul|c8|v8)\s+ignore\b",
+        PY + TS,
     ),
     # Skipping or focusing tests.
     _tests(

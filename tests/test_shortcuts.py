@@ -28,6 +28,11 @@ def test_finds_silencers_and_skips_in_the_files_they_apply_to() -> None:
     ])  # fmt: skip
 
 
+def test_pragma_no_branch_is_a_coverage_exclusion() -> None:
+    files = {"src/a.py": "if x:  # pragma: no branch\nif y:  # pragma:no branch\n"}
+    assert _rules(files) == ["no-cover", "no-cover"]
+
+
 def test_deleted_tests_and_a_lowered_threshold_are_found_against_the_base() -> None:
     base = [("tests/test_a.py", "def test_one(): pass\ndef test_two(): pass\n"),
             ("pyproject.toml", "[tool.coverage.report]\nfail_under = 90\n")]  # fmt: skip

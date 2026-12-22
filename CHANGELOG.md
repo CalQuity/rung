@@ -3,6 +3,13 @@
 All notable changes to Rung. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## Unreleased
+
+### Fixed
+
+- The `no-cover` shortcut check now also flags `pragma: no branch` and
+  `pragma:no branch` coverage exclusions (#49).
+
 ## 0.6.2 (2026-12-22)
 
 ### Changed
