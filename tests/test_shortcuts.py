@@ -156,3 +156,13 @@ def test_a_baseline_does_not_switch_off_the_deleted_test_check(repo: Path) -> No
     (repo / "tests" / "test_a.py").write_text("def test_a(): pass\n")
     result = runner.run_check(cfg, cfg.check("shortcuts"))
     assert result.verdict == "fail" and {f["rule"] for f in result.outcome.findings} == {"tests-removed"}
+
+
+   def test_playwright_fixme_is_a_skipped_test() -> None:
+    files = {
+        "tests/refund.spec.ts": ("test.fixme('refund', async () => {})\ntest('x', async () => { test.fixme(); })\n"),
+        "tests/conditional.spec.ts": "test.fixme(process.env.CI, 'flaky')\n",
+        "src/refund.ts": "test.fixme('not a test file', async () => {})\n",
+        "tests/notes.spec.ts": "const note = 'test.fixme';\n// test.fixme\n",
+    }
+    assert [f.rule for f in shortcuts.find(files.items())] == ["skipped-test"] * 3

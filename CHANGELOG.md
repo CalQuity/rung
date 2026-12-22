@@ -3,7 +3,13 @@
 All notable changes to Rung. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
-## 0.6.2 (2026-12-22)
+## Unreleased
+
+### Fixed
+- Playwright `test.fixme` is now a `skipped-test` (#48).
+
+
+ ## 0.6.2 (2026-12-22)
 
 ### Changed
 - Updated pinned GitHub Actions in workflows and composite `action.yml`: `astral-sh/setup-uv`
