@@ -3,6 +3,13 @@
 All notable changes to Rung. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## Unreleased
+
+### Fixed
+- `rung check` now reports an invalid `rung.toml` and exits with code 2, including
+  from subdirectories. Fix the configuration before retrying. Quick checks still
+  run when there is no configuration file (#46).
+
 ## 0.6.2 (2026-12-22)
 
 ### Changed

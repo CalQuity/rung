@@ -26,6 +26,7 @@ from rung.core.config import (
     ConfigError,
     LLMConfig,
     find_root,
+    load,
     parse_gate,
 )
 from rung.core.redact import redact, redact_lines
@@ -562,7 +563,7 @@ def cmd_check(args, out: Output) -> int:
     if args.focused and not args.changed:
         raise ConfigError("--focused requires --changed")
     try:
-        cfg = load_config(args)
+        root = find_root(Path(args.dir))
     except ConfigError:
         quick = _zero_config_checks(args, Path(args.dir).resolve())
         if quick is None:
@@ -587,6 +588,7 @@ def cmd_check(args, out: Output) -> int:
         _print_summary(results, out)
         out.line("Zero-config run (no files written). Run `rung init` to add your tests, CI gate, and agent hooks.")
         return GATE_FAILED if any(r.verdict != "pass" for r in results) else OK
+    cfg = load(root)
     base: str | None = resolve_base(cfg.root, args.base) if args.changed or args.base else None
     changed = git.changed_files(cfg.root, base) if args.changed and base else None
     uncovered = plan.uncovered_paths(cfg.checks, {path for path in changed or set() if not git.is_rung_output(path)})

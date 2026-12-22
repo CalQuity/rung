@@ -100,7 +100,7 @@ Try Rung on two worked examples with planted bugs: [`examples/acme-store`](examp
 
 | Command | Does |
 |---|---|
-| `rung check [ids] [--changed] [--base REF]` | Run checks and record byte-bound verdicts (works zero-config without `rung.toml`) |
+| `rung check [ids] [--changed] [--base REF]` | Run checks and record byte-bound verdicts. An absent `rung.toml` enables zero-config checks. An invalid one exits with code 2. |
 | `rung prove '<test cmd>'` | Prove a bug-fix test fails on the merge base and passes here (works zero-config) |
 | `rung init [--dry-run] [--with-security] [--draft]` | Wire up detected tests, linters, `shortcuts`, `deps`, and agent hooks |
 | `rung kit` / `rung plan --changed` | Show verification gaps, check states, and what to run next |
