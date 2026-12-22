@@ -107,7 +107,7 @@ RULES: tuple[Rule, ...] = (
     _tests(
         "skipped-test",
         "skips a test",
-        r"\b(?:describe|it|test)\.(?:skip|todo|skipIf)\b|\bx(?:it|describe|test)\s*\(",
+        r"\b(?:describe|it|test)\.(?:skip|todo|skipIf)\b|\btest\.fixme\b|\bx(?:it|describe|test)\s*\(",
         TS,
     ),
     _tests(
