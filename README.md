@@ -76,7 +76,7 @@ jobs:
         with:
           fetch-depth: 0
           persist-credentials: false
-      - uses: CalQuity/rung@v0.6.1
+      - uses: CalQuity/rung@v0.6.2
 ```
 
 `rung gate --base origin/main` runs the same merge gate locally or in any CI: it blocks unauthorized edits to policy files (`rung.toml`, `LAWS.md`, workflows, verifier scripts) *before* executing PR code, then reruns every required check fresh. See [docs/CI.md](docs/CI.md) for `[gate]` settings, approval labels, pre-commit, and sticky comments.

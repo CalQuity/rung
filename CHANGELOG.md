@@ -3,6 +3,15 @@
 All notable changes to Rung. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## 0.6.2 (2026-12-22)
+
+### Changed
+- Updated pinned GitHub Actions in workflows and composite `action.yml`: `astral-sh/setup-uv`
+  to `v10.4.0`, `actions/setup-java` to `v6.3.0`, and `actions/setup-go` to `v7.1.0` (#36).
+- Updated development and example lockfiles: `ruff` (`0.17.7`, #44), `hypothesis` (`6.173.2`, #45),
+  `filelock` (`4.3.0`, #41), and `examples/acme-store/frontend` `minimatch` (`11.0.10`, #39) and
+  `cross-spawn` (`7.1.2`, #42).
+
 ## 0.6.1 (2026-11-22)
 
 ### Changed
