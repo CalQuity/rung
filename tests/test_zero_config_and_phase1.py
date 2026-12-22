@@ -121,3 +121,15 @@ def test_init_dry_run_recommends_plain_rung_init(repo: Path, capsys) -> None:
     out = capsys.readouterr().out
     assert "rung init --no-agents" in out
     assert "--no-drafts" not in out
+
+
+def test_zero_config_shortcut_hint_explains_setup_before_waiving(repo: Path, capsys) -> None:
+    run_git(repo, "checkout", "-qb", "agent-edit")
+    (repo / "app.py").write_text("x = 1  # type: ignore\n")
+    commit_all(repo, "add shortcut")
+
+    assert rung(repo, "check", "shortcuts", "--changed") == 1
+    output = capsys.readouterr().out
+    assert output.index("Fix the code") < output.index("rung init") < output.index("rung waive shortcuts")
+    assert not (repo / ".rung").exists()
+    assert not (repo / "rung.toml").exists()

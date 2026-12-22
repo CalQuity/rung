@@ -97,7 +97,8 @@ class ShortcutsChecker(ScanChecker):
             lines.append(f"... and {len(t.blocking) - MAX_LISTED} more (`rung report` or `--json` lists all)")
         if t.blocking:
             lines.append(
-                "Fix the code instead. If one is genuinely needed, a person can accept it: "
+                "Fix the code if possible. If a waiver is necessary and there is no rung.toml, "
+                "run `rung init` first. A person can then accept the shortcut with "
                 f"`rung waive {check.id} <fingerprint> --reason ...`."
             )
         for w in t.expired:
