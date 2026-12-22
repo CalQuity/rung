@@ -160,8 +160,10 @@ def test_a_baseline_does_not_switch_off_the_deleted_test_check(repo: Path) -> No
 
 def test_playwright_fixme_is_a_skipped_test() -> None:
     files = {
-        "tests/refund.spec.ts": "test.fixme('refund', async () => {})\n"
-        "test('x', async () => { test.fixme(); })\n",
+        "tests/refund.spec.ts": (
+            "test.fixme('refund', async () => {})\n"
+            "test('x', async () => { test.fixme(); })\n"
+        ),
         "tests/conditional.spec.ts": "test.fixme(process.env.CI, 'flaky')\n",
         "src/refund.ts": "test.fixme('not a test file', async () => {})\n",
         "tests/notes.spec.ts": "const note = 'test.fixme';\n// test.fixme\n",
