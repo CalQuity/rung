@@ -3,6 +3,13 @@
 All notable changes to Rung. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## 0.6.3 (2026-12-23)
+
+### Fixed
+- `rung check` now reports malformed TOML and invalid check definitions with exit code 2.
+  Previously, those errors could silently replace the configured checks with two built-in
+  checks and print a passing result. Projects without a `rung.toml` still get quick checks (#46).
+
 ## 0.6.2 (2026-12-22)
 
 ### Changed

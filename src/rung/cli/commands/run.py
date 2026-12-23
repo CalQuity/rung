@@ -24,6 +24,7 @@ from rung.core.config import (
     Check,
     Config,
     ConfigError,
+    ConfigNotFound,
     LLMConfig,
     find_root,
     parse_gate,
@@ -563,7 +564,7 @@ def cmd_check(args, out: Output) -> int:
         raise ConfigError("--focused requires --changed")
     try:
         cfg = load_config(args)
-    except ConfigError:
+    except ConfigNotFound:
         quick = _zero_config_checks(args, Path(args.dir).resolve())
         if quick is None:
             raise
