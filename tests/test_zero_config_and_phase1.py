@@ -6,6 +6,8 @@ import json
 import sys
 from pathlib import Path
 
+import pytest
+
 from rung import cli
 from rung.core import config
 
@@ -52,6 +54,25 @@ def test_zero_config_check_passes_cleanly_from_subdirectory(repo: Path, capsys) 
     assert code == 0
     assert "Quick check (no rung.toml)" in out
     assert "Zero-config run (no files written)" in out
+    assert not (repo / ".rung").exists()
+
+
+@pytest.mark.parametrize(
+    ("content", "expected"),
+    [("[[check", "rung.toml"), ('[[check]]\nid = "broken"', "needs both `id` and `kind`")],
+)
+@pytest.mark.parametrize("subdir", [".", "src"])
+def test_invalid_config_never_runs_quick_checks(repo: Path, capsys, content: str, expected: str, subdir: str) -> None:
+    (repo / "src").mkdir()
+    (repo / "rung.toml").write_text(content)
+    commit_all(repo, "invalid config")
+
+    capsys.readouterr()
+    assert rung(repo / subdir, "check", "--changed", "--json") == 2
+    output = capsys.readouterr()
+    data = json.loads(output.out)
+    assert expected in data["error"] and expected in output.err
+    assert data["exit_code"] == 2 and "results" not in data
     assert not (repo / ".rung").exists()
 
 

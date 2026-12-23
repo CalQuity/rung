@@ -17,6 +17,10 @@
 
 ## `rung.toml`
 
+In a Git repository, `rung check --changed` runs the built-in shortcut and dependency checks
+when it finds no `rung.toml` in the current directory or its parents. If the file contains
+invalid TOML or declares an invalid check, Rung reports the error and exits with code 2.
+
 ```toml
 [project]
 name = "my-app"

@@ -48,6 +48,10 @@ class ConfigError(RungError, ValueError):
     """`rung.toml` is missing, malformed, or declares an invalid check."""
 
 
+class ConfigNotFound(ConfigError):
+    """No project configuration was found in the directory or its parents."""
+
+
 @dataclass
 class Check:
     """One verification check: a spec, a proof, a differential test, or a command."""
@@ -163,7 +167,7 @@ def find_root(start: Path) -> Path:
     for d in (start, *start.parents):
         if (d / CONFIG_NAME).is_file():
             return d
-    raise ConfigError(f"no {CONFIG_NAME} in {start} or its parents; run `rung init`")
+    raise ConfigNotFound(f"no {CONFIG_NAME} in {start} or its parents; run `rung init`")
 
 
 def _unquoted_tokens(command: str) -> list[str]:
