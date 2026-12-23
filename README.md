@@ -14,16 +14,24 @@ Run Rung on any Git branch right now—no `rung.toml`, no account, no LLM key, n
 
 ```bash
 # Catch new agent shortcuts & hallucinated / <30-day packages on this branch
-uvx rung-cli check --changed
+uvx --isolated --from rung-cli rung check --changed
 
 # Prove your branch's bug-fix test actually fails on main and passes here
-uvx rung-cli prove 'pytest tests/test_refunds.py'
+uvx --isolated --from rung-cli rung prove 'pytest tests/test_refunds.py'
 ```
 
-Install permanently:
+For the second command, use a test file you added or changed and make sure `pytest` is on your PATH.
+
+## Install Rung
+
+Choose one installer. The [Homebrew formula](https://github.com/CalQuity/homebrew-tap/blob/main/Formula/rung.rb) includes its own Python environment.
 
 ```bash
-uv tool install rung-cli     # or: pipx install rung-cli
+brew install CalQuity/tap/rung
+# or: uv tool install rung-cli
+# or: pipx install rung-cli
+
+rung --version
 ```
 
 ## Set up a repository in 2 seconds
