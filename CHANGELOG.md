@@ -3,6 +3,12 @@
 All notable changes to Rung. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and versions follow the policy in [CONTRIBUTING.md](CONTRIBUTING.md#versioning).
 
+## Unreleased
+
+### Fixed
+- The Go `nolint` rule now detects `//lint:file-ignore` directives that suppress Staticcheck
+  warnings across a file (#50).
+
 ## 0.6.3 (2026-12-23)
 
 ### Fixed

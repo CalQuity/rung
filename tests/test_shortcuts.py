@@ -86,6 +86,26 @@ def test_words_in_strings_and_docstrings_are_not_shortcuts() -> None:
     assert found == [("src/doc.py", 5, "noqa"), ("src/doc.ts", 2, "any-cast"), ("src/doc.ts", 3, "lint-disable")]
 
 
+def test_go_lint_directives_share_the_nolint_rule() -> None:
+    source = (
+        "//lint:file-ignore U1000 generated bindings\n"
+        "package client\n"
+        "//lint:ignore SA1019 legacy API\n"
+        "func call() { oldAPI() } //nolint:errcheck\n"
+    )
+    found = shortcuts.find([("client.go", source)])
+    assert [(f.line, f.rule) for f in found] == [(1, "nolint"), (3, "nolint"), (4, "nolint")]
+
+
+def test_go_file_ignore_skips_literals_near_misses_and_other_languages() -> None:
+    files = {
+        "client.go": 'const msg = "//lint:file-ignore U1000 generated bindings"\n'
+        "//lint:file-ignored U1000 generated bindings\n",
+        "client.ts": "//lint:file-ignore U1000 generated bindings\n",
+    }
+    assert shortcuts.find(files.items()) == []
+
+
 def test_codex_false_positives_are_gone() -> None:
     files = {
         "src/doc.ts": "const documentation = /as any/;\nconst ratio = a / b / c;\n",

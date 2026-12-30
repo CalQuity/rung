@@ -209,6 +209,9 @@ Rules: `ts-ignore`, `ts-expect-error`, `any-cast`, `lint-disable` (TypeScript/Ja
 pyproject, mypy and pyright settings); and, against the base, `tests-removed` (fewer test definitions
 than the base) and `coverage-lowered` (a lower `fail_under` or coverage threshold).
 
+In Go, `nolint` flags `//nolint` comments and both forms of Staticcheck suppression,
+`//lint:ignore` for a single line and `//lint:file-ignore` for the whole file.
+
 Only what a change adds blocks. With `--base` it compares with the merge base; otherwise with
 `rung baseline <id>` if recorded, else with the merge base of the default branch. A genuinely needed
 one is accepted with `rung waive`.

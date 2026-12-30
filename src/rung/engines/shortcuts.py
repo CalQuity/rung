@@ -88,7 +88,7 @@ RULES: tuple[Rule, ...] = (
     _comment("lint-disable", "disables a lint rule", r"\b(?:eslint|oxlint)-disable|\bbiome-ignore\b", TS),
     _comment("lint-disable", "disables a lint rule", r"#\s*pylint:\s*disable", PY),
     _comment("noqa", "disables a lint rule", r"#\s*noqa\b", PY),
-    _comment("nolint", "disables a lint rule", r"//\s*(?:nolint\b|lint:ignore\b)", GO),
+    _comment("nolint", "disables a lint rule", r"//\s*(?:nolint|lint:(?:file-)?ignore)\b", GO),
     Rule("lint-allow", "allows a compiler or Clippy lint", _r(r"#!?\[(?:allow|expect)\("), RUST),
     Rule("suppress-warnings", "suppresses compiler warnings", _r(r"@SuppressWarnings\b|@Suppress\("), JVM),
     Rule("unsafe", "opts out of Rust's safety checks", _r(r"\bunsafe\s*\{"), RUST),
